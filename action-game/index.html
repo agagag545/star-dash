@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071426" />
+    <title>STAR DASH｜アクションゲーム</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="スター・ダッシュ">
+          <span class="brand-mark">✦</span>
+          <span>STAR DASH</span>
+        </div>
+        <div class="top-actions">
+          <button id="soundButton" class="icon-button" type="button" aria-label="音を切る" title="音のオン・オフ">♪</button>
+          <button id="pauseButton" class="icon-button" type="button" aria-label="一時停止" title="一時停止">Ⅱ</button>
+        </div>
+      </header>
+
+      <section class="hud" aria-label="ゲーム情報">
+        <div class="hud-card score-card">
+          <span class="hud-label">スコア</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">ライフ</span>
+          <strong id="livesValue" class="lives" aria-label="ライフ3">♥ ♥ ♥</strong>
+        </div>
+        <div class="hud-card time-card">
+          <span class="hud-label">残り時間</span>
+          <strong><span id="timeValue">60</span><small>秒</small></strong>
+        </div>
+      </section>
+
+      <section class="arena-wrap" aria-label="ゲーム画面">
+        <canvas id="gameCanvas" width="960" height="600" tabindex="0" aria-label="ゲームプレイ画面。矢印キーまたはWASDで移動し、Spaceでダッシュします">
+          このゲームを遊ぶには、Canvasに対応したブラウザが必要です。
+        </canvas>
+
+        <div id="comboBadge" class="combo-badge" aria-live="polite">
+          <strong id="comboValue">2</strong><span>COMBO</span>
+        </div>
+
+        <div id="dashMeter" class="dash-meter" aria-label="ダッシュ準備完了">
+          <span>DASH</span>
+          <div class="dash-track"><div id="dashFill" class="dash-fill"></div></div>
+        </div>
+
+        <div id="gameOverlay" class="game-overlay is-visible" role="dialog" aria-label="ゲームメニュー">
+          <div class="panel start-panel" id="startPanel">
+            <p class="eyebrow">60秒サバイバル</p>
+            <h1>星を集めて、<br /><span>敵をかわそう！</span></h1>
+            <p class="lead">光る星を集めるとスコアアップ。赤い敵に3回ぶつかるとゲームオーバーです。</p>
+            <div class="how-to-play">
+              <div><span class="keycap">↑↓←→</span><span>または</span><span class="keycap">WASD</span><b>移動</b></div>
+              <div><span class="keycap wide">SPACE</span><b>ダッシュ</b></div>
+            </div>
+            <button id="startButton" class="primary-button" type="button">
+              <span>ゲームを始める</span><span aria-hidden="true">▶</span>
+            </button>
+            <p class="touch-note">スマホでは画面下のボタンで操作できます</p>
+          </div>
+
+          <div class="panel result-panel" id="resultPanel" aria-live="polite" hidden>
+            <p id="resultEyebrow" class="eyebrow">タイムアップ！</p>
+            <h2 id="resultTitle">ナイスダッシュ！</h2>
+            <div class="result-score">
+              <span>今回のスコア</span>
+              <strong id="finalScore">0</strong>
+            </div>
+            <p id="bestScoreText" class="best-score">ベストスコア：0</p>
+            <button id="restartButton" class="primary-button" type="button">
+              <span>もう一度遊ぶ</span><span aria-hidden="true">↻</span>
+            </button>
+          </div>
+
+          <div class="panel pause-panel" id="pausePanel" hidden>
+            <p class="eyebrow">PAUSE</p>
+            <h2>一時停止中</h2>
+            <p>準備ができたらゲームに戻りましょう。</p>
+            <button id="resumeButton" class="primary-button" type="button">
+              <span>ゲームに戻る</span><span aria-hidden="true">▶</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mobile-controls" aria-label="スマホ用操作ボタン">
+        <div class="d-pad">
+          <button class="control-button up" data-direction="up" type="button" aria-label="上へ移動">▲</button>
+          <button class="control-button left" data-direction="left" type="button" aria-label="左へ移動">◀</button>
+          <button class="control-button down" data-direction="down" type="button" aria-label="下へ移動">▼</button>
+          <button class="control-button right" data-direction="right" type="button" aria-label="右へ移動">▶</button>
+        </div>
+        <button id="dashButton" class="dash-button" type="button" aria-label="ダッシュする">
+          <span>✦</span><b>DASH</b>
+        </button>
+      </section>
+
+      <footer class="game-footer">
+        <span>星 <b>+100</b></span>
+        <span>連続で取ると <b>コンボ</b></span>
+        <span>ダッシュ中は <b>無敵</b></span>
+      </footer>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
